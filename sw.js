@@ -1,9 +1,9 @@
-/* 동화책 공방 · 명작 40권 — 오프라인 실행용 서비스워커 (GitHub Pages 정적 호스팅)
+/* 동화책 공방 · 명작 70권 — 오프라인 실행용 서비스워커 (GitHub Pages 정적 호스팅)
    · 앱 셸(페이지·글꼴·아이콘)은 캐시 우선으로 바로 열리고, 새 버전이 배포되면 지우고 다시 받는다.
    · 구연동화 오디오(MP3)는 첫 방문에 받지 않고 그 책을 열어 들을 때(또는 🔀 연속 듣기가 미리 예열할 때)
      한 권씩 받아 캐시한다. <audio>가 보내는 Range 요청에는 캐시된 파일에서 조각(206)을 잘라 응답한다.
    · 파일을 바꿔 배포할 때는 아래 CACHE 이름의 버전을 올린다. (AUDIO_CACHE 는 버전 사이에 유지) */
-const CACHE = 'fairy-tale-library-v2';
+const CACHE = 'fairy-tale-library-v3';
 const AUDIO_CACHE = 'fairy-tale-library-v1-audio';
 const CORE = [
   './',

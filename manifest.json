@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "동화책 공방 · 명작 40권",
+  "name": "동화책 공방 · 명작 70권",
   "short_name": "동화책 공방",
-  "description": "고전 동화 명작 40권(세계 명작·한국 전래·이솝 우화)을 읽고, 이름·배경·친구·물건·이야기를 골라 32쪽 나만의 그림동화를 만드는 동화책 공방 — 구연동화 18권(남녀 드라마화 5권 포함) 수록.",
+  "description": "고전 동화 명작 70권(세계 명작 34·한국 전래 21·이솝 우화 15)을 읽고, 이름·배경·친구·물건·이야기를 골라 32쪽 나만의 그림동화를 만드는 동화책 공방 — 구연동화 18권(남녀 드라마화 5권 포함) 수록.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -10,7 +10,11 @@
   "display": "standalone",
   "background_color": "#17161E",
   "theme_color": "#17161E",
-  "categories": ["books", "education", "kids"],
+  "categories": [
+    "books",
+    "education",
+    "kids"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
