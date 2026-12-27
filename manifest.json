@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "동화책 공방 · 명작 40권",
+  "short_name": "동화책 공방",
+  "description": "고전 동화 명작 40권(세계 명작·한국 전래·이솝 우화)을 읽고, 이름·배경·친구·물건·이야기를 골라 32쪽 나만의 그림동화를 만드는 동화책 공방 — 구연동화 8권 수록.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17161E",
+  "theme_color": "#17161E",
+  "categories": ["books", "education", "kids"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
