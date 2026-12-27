@@ -800,9 +800,115 @@ body{ transition:background-color .25s ease, color .25s ease; }
   #scrTitle{ font-size:16px; }
   #brandMark{ width:32px; height:32px; }
 }
+
+/* ══════════════════════════════════════════════════════════
+   🔀 1시간 연속 셔플 재생 (수면 라디오) · 오디오 모드 배지 · 듣기 필터
+   ══════════════════════════════════════════════════════════ */
+/* 홈 최상단 — 1시간 연속 듣기 원탭 버튼 */
+.radio-hero{ margin:0 0 14px; }
+.radio-hero-btn{
+  display:flex; align-items:center; gap:10px; width:100%; min-height:64px; padding:10px 14px; text-align:left;
+  border-radius:24px; border:2px solid var(--amber-line);
+  background:linear-gradient(120deg, var(--amber-soft) 0%, var(--rose-soft) 100%);
+  box-shadow:0 6px 16px rgba(var(--sh-rgb),.16), 0 2px 0 rgba(var(--sh-rgb),.10);
+  transition:transform .1s ease;
+}
+.radio-hero-btn:active{ transform:translateY(2px); }
+.rh-ico{ flex:0 0 auto; width:44px; height:44px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+  font-size:22px; background:rgba(var(--surface-rgb),.9); border:1.5px solid var(--amber-line); }
+.rh-txt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.rh-txt b{ font-family:'Jua', sans-serif; font-weight:400; font-size:19px; color:var(--amber-strong); line-height:1.2; }
+.rh-txt > span{ font-size:12px; color:var(--ink-2); line-height:1.35; word-break:keep-all; }
+.rh-go{ flex:0 0 auto; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:var(--badge-bg); color:var(--on-accent); box-shadow:0 3px 0 rgba(var(--rose-sh-rgb),.28); }
+.rh-go svg{ width:18px; height:18px; fill:currentColor; }
+
+/* 오디오 모드 배지 — 카드 🔊 여자 / 🔊 남자 / 🎭 드라마 */
+.audio-badge{
+  display:inline-flex; align-items:center; gap:3px; font-family:'Jua', sans-serif; font-size:12px; line-height:1;
+  border-radius:999px; padding:5px 8px; white-space:nowrap; border:1.5px solid var(--amber-line);
+  background:rgba(var(--surface-rgb),.96); color:var(--amber-ink); box-shadow:0 2px 6px rgba(var(--sh-rgb),.22);
+}
+.audio-badge-male{ border-color:var(--cool-line); color:var(--cool-ink); background:rgba(var(--surface-rgb),.96); }
+.audio-badge-drama{ border-color:var(--rose-line); color:var(--rose-strong); background:rgba(var(--surface-rgb),.96); }
+.cls-listen-row{ position:absolute; left:8px; bottom:8px; display:flex; flex-wrap:wrap; gap:4px; max-width:calc(100% - 16px); }
+
+/* 화면 아래 고정 미니 재생 바 */
+#radioDock{ position:fixed; left:0; right:0; bottom:calc(8px + env(safe-area-inset-bottom)); z-index:40;
+  display:flex; justify-content:center; padding:0 12px; pointer-events:none; }
+#radioDock .radio-bar{ pointer-events:auto; width:100%; max-width:536px; }
+body.has-radio #app{ padding-bottom: calc(106px + env(safe-area-inset-bottom)); }
+.radio-bar{ display:flex; align-items:center; gap:7px; padding:8px 10px; border-radius:22px;
+  background:var(--surface); border:2px solid var(--violet-line); box-shadow:0 8px 22px rgba(var(--sh-rgb),.28); }
+.radio-bar .rb-play{ flex:0 0 auto; width:46px; height:46px; border-radius:50%; padding:0; border:2px solid var(--rose-grad-line);
+  background:linear-gradient(180deg,var(--rose-grad-1),var(--rose-grad-2)); color:var(--rose-ink);
+  display:flex; align-items:center; justify-content:center; }
+.radio-bar .rb-play svg{ width:20px; height:20px; fill:currentColor; display:block; }
+.radio-bar .rb-mid{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:0; border:0; background:transparent; text-align:left; }
+.rb-line1{ display:flex; align-items:center; gap:5px; max-width:100%; }
+.rb-no{ font-family:'Pretendard', sans-serif; font-weight:800; font-size:11px; color:var(--rose-strong); background:var(--rose-soft); border-radius:999px; padding:3px 7px; white-space:nowrap; }
+.rb-badge{ display:inline-flex; gap:3px; min-width:0; overflow:hidden; }
+.rb-badge .audio-badge{ padding:3px 7px; font-size:11px; box-shadow:none; }
+.rb-title{ font-family:'Jua', sans-serif; font-size:15px; color:var(--head); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.rb-track{ display:block; width:100%; height:5px; border-radius:3px; background:var(--track-bg); overflow:hidden; }
+.rb-track span{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--lav)); }
+.rb-remain{ flex:0 0 auto; font-family:'Pretendard', sans-serif; font-weight:700; font-size:11px; color:var(--plum); white-space:nowrap; }
+.rb-next, .rb-close{ flex:0 0 auto; width:40px; height:40px; border-radius:14px; border:1.5px solid var(--violet-line); background:var(--field); color:var(--plum); display:flex; align-items:center; justify-content:center; padding:0; }
+.rb-next svg, .rb-close svg{ width:18px; height:18px; }
+.reader-dock .radio-bar{ position:static; margin:0 0 4px; box-shadow:0 4px 14px rgba(var(--sh-rgb),.16); }
+body.has-radio #toast{ bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+/* 🔀 연속 듣기 조작 시트 */
+#radioSheet{ position:fixed; inset:0; z-index:58; display:none; align-items:flex-end; justify-content:center; background:rgba(var(--ov-rgb),.5); }
+#radioSheet.show{ display:flex; }
+.rs-card{ width:100%; max-width:560px; max-height:90vh; overflow-y:auto; background:var(--surface); border-radius:28px 28px 0 0;
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow:0 -14px 40px rgba(var(--sh-rgb),.28); animation:rsIn .22s ease-out; }
+@keyframes rsIn{ from{ transform:translateY(30px); opacity:0; } to{ transform:none; opacity:1; } }
+.rs-handle{ width:44px; height:5px; border-radius:3px; background:var(--violet-line); margin:0 auto 8px; }
+.rs-head{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.rs-head h2{ font-family:'Jua', sans-serif; font-weight:400; font-size:19px; margin:0; color:var(--head); flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rs-no{ font-family:'Jua', sans-serif; font-size:13px; color:var(--rose-ink); background:var(--rose-soft); border-radius:999px; padding:4px 10px; white-space:nowrap; }
+.rs-close{ flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--violet-line); background:var(--field); color:var(--plum); display:flex; align-items:center; justify-content:center; padding:0; }
+.rs-close svg{ width:18px; height:18px; }
+.rs-now{ padding:10px 12px 0; border-radius:20px; background:var(--violet-soft); border:1.5px solid var(--violet-line); }
+.rs-now-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.rs-badge{ display:flex; gap:4px; flex-wrap:wrap; min-width:0; }
+.rs-remain{ font-family:'Pretendard', sans-serif; font-weight:800; font-size:12px; color:var(--rose-strong); white-space:nowrap; }
+.rs-name{ font-family:'Jua', sans-serif; font-size:22px; color:var(--head); margin:6px 0 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rs-seek{ -webkit-appearance:none; appearance:none; display:block; width:100%; height:40px; margin:0; background:transparent; }
+.rs-seek::-webkit-slider-runnable-track{ height:10px; border-radius:5px; background:linear-gradient(90deg,var(--accent) var(--rs-p,0%), var(--violet-line) var(--rs-p,0%)); }
+.rs-seek::-webkit-slider-thumb{ -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:var(--knob); border:4px solid var(--rose-deep); margin-top:-8px; box-shadow:0 2px 6px rgba(var(--sh-rgb),.28); }
+.rs-seek::-moz-range-track{ height:10px; border-radius:5px; background:var(--violet-line); }
+.rs-seek::-moz-range-progress{ height:10px; border-radius:5px; background:var(--accent); }
+.rs-seek::-moz-range-thumb{ width:20px; height:20px; border-radius:50%; background:var(--knob); border:4px solid var(--rose-deep); }
+.rs-time{ display:flex; justify-content:space-between; font-family:'Pretendard', sans-serif; font-weight:700; font-size:12px; color:var(--plum); padding:0 4px 8px; }
+.rs-controls{ display:flex; align-items:center; justify-content:center; gap:6px; margin:10px 0 8px; }
+.rs-btn{ min-height:48px; min-width:46px; padding:0 9px; border-radius:16px; border:1.5px solid var(--violet-line); background:var(--card); color:var(--plum);
+  font-family:'Jua', sans-serif; font-size:13px; display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; }
+.rs-btn svg{ width:18px; height:18px; fill:currentColor; flex:0 0 auto; }
+.rs-btn.rs-play{ width:58px; height:58px; min-height:58px; min-width:58px; padding:0; border-radius:50%; border:2px solid var(--rose-grad-line); background:linear-gradient(180deg,var(--rose-grad-1),var(--rose-grad-2)); color:var(--rose-ink); box-shadow:0 3px 0 rgba(var(--rose-sh-rgb),.28); }
+.rs-btn.rs-play svg{ width:24px; height:24px; }
+.rs-btn.rs-next{ flex:1 1 auto; }
+.rs-btn:active{ transform:scale(.96); }
+.rs-quick{ display:flex; gap:6px; }
+.rs-quick-btn{ flex:1 1 0; min-height:44px; padding:0 8px; border-radius:14px; border:1.5px solid var(--violet-line); background:var(--field);
+  font-family:'Jua', sans-serif; font-size:14px; color:var(--plum); white-space:nowrap; }
+.rs-quick-btn:active{ transform:scale(.97); }
+.rs-timer{ margin-top:10px; padding:10px 12px 8px; border-radius:18px; background:var(--violet-soft); }
+.rs-timer-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.rs-timer-head > span:first-child{ font-family:'Jua', sans-serif; font-size:14px; color:var(--head); }
+.rs-remain-mini{ font-size:12px; font-weight:700; color:var(--rose-strong); }
+.rs-timer-chips{ display:flex; gap:6px; }
+.rs-timer-chips button{ flex:1 1 0; min-height:44px; border-radius:999px; border:2px solid var(--violet-line); background:var(--field);
+  font-family:'Jua', sans-serif; font-size:15px; color:var(--amber-ink); }
+.rs-timer-chips button.on{ border-color:var(--amber-accent); background:var(--amber-soft); color:var(--amber-strong); box-shadow:0 0 0 3px rgba(var(--amber-ring-rgb),.18); }
+.rs-note{ margin:6px 2px 0; font-size:11.5px; color:var(--ink-2); line-height:1.4; word-break:keep-all; }
+.rs-note b{ color:var(--rose-strong); }
+.rs-queue{ margin-top:8px; font-size:12px; color:var(--ink-2); display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.rs-queue b{ font-family:'Jua', sans-serif; font-weight:400; font-size:13px; color:var(--plum); margin-right:4px; }
 </style>
 <!-- PWA 어댑터: 홈 화면 앱 메타 · 자체 호스팅 글꼴 · 미디어 넘침 방지 -->
-<meta name="description" content="고전 동화 명작 40권(세계 명작·한국 전래·이솝 우화)을 읽고, 이름·배경·친구·물건·이야기를 골라 32쪽 나만의 그림동화를 만드는 동화책 공방 — 구연동화 8권 수록."/>
+<meta name="description" content="고전 동화 명작 40권(세계 명작·한국 전래·이솝 우화)을 읽고, 이름·배경·친구·물건·이야기를 골라 32쪽 나만의 그림동화를 만드는 동화책 공방 — 구연동화 18권(남녀 드라마화 5권 포함) 수록."/>
 <meta name="application-name" content="동화책 공방"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -816,7 +922,7 @@ body{ transition:background-color .25s ease, color .25s ease; }
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="동화책 공방 · 명작 40권"/>
 <meta property="og:title" content="동화책 공방 · 명작 40권"/>
-<meta property="og:description" content="고전 동화 명작 40권을 읽고, 32쪽 나만의 그림동화를 만드는 동화책 공방 — 구연동화 8권 수록"/>
+<meta property="og:description" content="고전 동화 명작 40권을 읽고, 32쪽 나만의 그림동화를 만드는 동화책 공방 — 구연동화 18권(남녀 드라마화 5권 포함) 수록"/>
 <meta property="og:url" content="https://moonsunone72-hash.github.io/fairy-tale-library/"/>
 <meta property="og:image" content="https://moonsunone72-hash.github.io/fairy-tale-library/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
@@ -825,7 +931,7 @@ body{ transition:background-color .25s ease, color .25s ease; }
 <meta property="og:locale" content="ko_KR"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="동화책 공방 · 명작 40권"/>
-<meta name="twitter:description" content="고전 동화 명작 40권을 읽고, 32쪽 나만의 그림동화를 만드는 동화책 공방 — 구연동화 8권 수록"/>
+<meta name="twitter:description" content="고전 동화 명작 40권을 읽고, 32쪽 나만의 그림동화를 만드는 동화책 공방 — 구연동화 18권(남녀 드라마화 5권 포함) 수록"/>
 <meta name="twitter:image" content="https://moonsunone72-hash.github.io/fairy-tale-library/og-image.png"/>
 <style id="pwa-adapter">
 /* 자체 호스팅 글꼴 서브셋 — Jua · Gaegu · Hahmlet · Pretendard (SIL Open Font License 1.1) */
@@ -912,16 +1018,23 @@ img, svg, canvas, video{ max-width:100%; }
 
   <main id="main">
     <section id="scrHome" class="screen active" aria-label="첫 화면">
+      <div class="radio-hero" id="radioHero">
+        <button id="btnShuffleHour" class="radio-hero-btn" type="button" aria-label="1시간 연속 듣기 — 오디오가 있는 18권을 섞어 즉시 연속 재생">
+          <span class="rh-ico" aria-hidden="true">🔀</span>
+          <span class="rh-txt"><b>1시간 연속 듣기</b><span><span id="radioHeroCount">18권</span>을 뒤섞어 잠자리 라디오처럼 이어 들려요</span></span>
+          <span class="rh-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.3v13.4c0 .8.9 1.2 1.5.8l10.4-6.7c.6-.4.6-1.2 0-1.6L9.5 4.5C8.9 4.1 8 4.5 8 5.3z"/></svg></span>
+        </button>
+      </div>
       <section class="shelf classic-shelf" id="classicShelf" aria-labelledby="classicShelfTitle">
         <div class="shelf-head">
           <div class="cls-headrow">
             <h2 id="classicShelfTitle">고전 동화 명작관</h2>
-            <span id="classicCount" class="cls-count" aria-label="명작관 10권 · 40권 도서관 준비 중"><b>10</b> / 40권</span>
+            <span id="classicCount" class="cls-count" aria-label="명작관 40권 · 40권 도서관 완성"><b>40</b> / 40권</span>
           </div>
-          <p id="classicCountNote">오래도록 사랑받은 32쪽 그림책 · 지금 10권, 40권 도서관을 채우는 중</p>
+          <p id="classicCountNote">오래도록 사랑받은 32쪽 그림책 · 40권 그림책 도서관 완성!</p>
           <div id="classicFilters" class="cls-filters" role="group" aria-label="명작관 갈래 고르기"></div>
         </div>
-        <div id="classicGrid" class="cls-grid" role="group" aria-label="고전 동화 명작 10편"></div>
+        <div id="classicGrid" class="cls-grid" role="group" aria-label="고전 동화 명작 40편"></div>
       </section>
 
       <section class="shelf make-hall" id="makeHall" aria-labelledby="makeHallTitle">
@@ -1027,6 +1140,81 @@ img, svg, canvas, video{ max-width:100%; }
       <input id="tocRange" type="range" min="1" max="32" step="1" value="1" aria-label="쪽 슬라이더"/>
       <div class="toc-range-ends"><span>1 · 앞면지</span><span>32 · 뒷면지</span></div>
     </div>
+  </div>
+</div>
+
+<audio id="radioAudio" preload="auto"></audio>
+<audio id="radioPreload" preload="auto" aria-hidden="true"></audio>
+<div id="radioDock">
+  <div id="radioBar" class="radio-bar" hidden role="region" aria-label="연속 듣기 미니 재생 바">
+    <button id="rbPlay" class="rb-play" type="button" aria-label="일시정지">
+      <svg id="rbIcoPlay" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.3v13.4c0 .8.9 1.2 1.5.8l10.4-6.7c.6-.4.6-1.2 0-1.6L9.5 4.5C8.9 4.1 8 4.5 8 5.3z"/></svg>
+      <svg id="rbIcoPause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="5" width="4.4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6"/></svg>
+    </button>
+    <button id="rbOpen" class="rb-mid" type="button" aria-label="연속 듣기 조작판 열기">
+      <span class="rb-line1"><span id="rbNo" class="rb-no">1 / 18</span><span id="rbBadge" class="rb-badge"></span></span>
+      <span id="rbTitle" class="rb-title">이야기</span>
+      <span class="rb-track" aria-hidden="true"><span id="rbFill"></span></span>
+    </button>
+    <span id="rbRemain" class="rb-remain">⏱ 60:00</span>
+    <button id="rbNext" class="rb-next" type="button" aria-label="다음 이야기">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5.5v13c0 .8.9 1.2 1.6.8l8.4-5.8V18a1 1 0 0 0 2 0V6a1 1 0 0 0-2 0v4.5L7.6 4.7C6.9 4.3 6 4.7 6 5.5z"/></svg>
+    </button>
+    <button id="rbClose" class="rb-close" type="button" aria-label="연속 듣기 끄기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</div>
+
+<div id="radioSheet" role="dialog" aria-modal="true" aria-labelledby="rsTitle" aria-hidden="true">
+  <div class="rs-card" role="document">
+    <div class="rs-handle" aria-hidden="true"></div>
+    <div class="rs-head">
+      <h2 id="rsTitle">🔀 1시간 연속 듣기</h2>
+      <span id="rsNo" class="rs-no">1 / 18</span>
+      <button id="rsClose" class="rs-close" type="button" aria-label="연속 듣기 조작판 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="rs-now">
+      <div class="rs-now-top">
+        <span id="rsBadge" class="rs-badge"></span>
+        <span id="rsRemain" class="rs-remain">남은 시간 60:00</span>
+      </div>
+      <div id="rsName" class="rs-name">이야기</div>
+      <input id="rsSeek" class="rs-seek" type="range" min="0" max="0" step="1" value="0" aria-label="연속 듣기 재생 위치"/>
+      <div class="rs-time"><span id="rsCur">0:00</span><span id="rsDur">0:00</span></div>
+    </div>
+    <div class="rs-controls">
+      <button id="rsPrev" class="rs-btn" type="button" aria-label="이전 이야기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5.5v13c0 .8-.9 1.2-1.6.8L8 13.5V18a1 1 0 0 1-2 0V6a1 1 0 0 1 2 0v4.5l8.4-5.8c.7-.4 1.6 0 1.6.8z"/></svg>
+      </button>
+      <button id="rsBack10" class="rs-btn" type="button" aria-label="10초 뒤로">−10초</button>
+      <button id="rsPlay" class="rs-btn rs-play" type="button" aria-label="일시정지">
+        <svg id="rsIcoPlay" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.3v13.4c0 .8.9 1.2 1.5.8l10.4-6.7c.6-.4.6-1.2 0-1.6L9.5 4.5C8.9 4.1 8 4.5 8 5.3z"/></svg>
+        <svg id="rsIcoPause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="5" width="4.4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6"/></svg>
+      </button>
+      <button id="rsFwd10" class="rs-btn" type="button" aria-label="10초 앞으로">+10초</button>
+      <button id="rsNext" class="rs-btn rs-next" type="button" aria-label="다음 이야기">
+        <span>다음 이야기</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13c0 .8.9 1.2 1.6.8l8.4-5.8V18a1 1 0 0 0 2 0V6a1 1 0 0 0-2 0v4.5L7.6 4.7C6.9 4.3 6 4.7 6 5.5z"/></svg>
+      </button>
+    </div>
+    <div class="rs-quick">
+      <button id="rsShuffle" class="rs-quick-btn" type="button">🔀 셔플 재섞기</button>
+      <button id="rsOpenBook" class="rs-quick-btn" type="button">📖 이 이야기 펼쳐 보기</button>
+    </div>
+    <div class="rs-timer">
+      <div class="rs-timer-head"><span>연속재생 타이머</span><span id="rsRemain2" class="rs-remain-mini">60분 진행 중</span></div>
+      <div class="rs-timer-chips" id="rsTimerChips" role="group" aria-label="연속재생 타이머 시간">
+        <button type="button" data-rtimer="30" aria-pressed="false">30분</button>
+        <button type="button" data-rtimer="60" aria-pressed="true" class="on">60분</button>
+        <button type="button" data-rtimer="90" aria-pressed="false">90분</button>
+        <button type="button" data-rtimer="0" aria-pressed="false">끄기</button>
+      </div>
+      <p class="rs-note">시간이 다 되면 <b>7초 동안 소리가 서서히 작아지며</b> 저절로 멈춰요.</p>
+    </div>
+    <div class="rs-queue" id="rsQueue"></div>
   </div>
 </div>
 
@@ -15618,6 +15806,7 @@ function go(name){
   closeToc();
   StoryAudio.leaveBook(name);
   state.screen = name;
+  if(typeof Radio !== 'undefined' && Radio && Radio.onScreen) Radio.onScreen(name);
   ['home','make','book','lib'].forEach(function(k){
     var el = $('scr' + k.charAt(0).toUpperCase() + k.slice(1));
     if(el) el.classList.toggle('active', k === name);
@@ -15664,15 +15853,27 @@ function renderHome(){
    ══════════════════════════════════════════════════════════ */
 var CLASSIC_FILTERS = [
   { key:'all', label:'전체' },
+  { key:'audio', label:'🔊 듣기 가능' },
+  { key:'drama', label:'🎭 드라마' },
+  { key:'male', label:'👨 남자' },
   { key:'world', label:'세계 명작' },
   { key:'korean', label:'한국 전래' },
   { key:'fable', label:'이솝·우화' }
 ];
 var CLASSIC_LIB_GOAL = 40;
 function classicCatOf(id){ var c = CLASSICS[id]; return (c && c.cat) || 'world'; }
+/* 갈래 필터 + 듣기 필터(🔊 듣기 가능 · 🎭 드라마 · 👨 남자)를 한곳에서 판정 */
+function classicMatchFilter(id, filt){
+  if(!CLASSICS[id]) return false;
+  if(filt === 'all') return true;
+  if(filt === 'audio') return !!storyAudioFor(id);
+  if(filt === 'drama') return audioModesOf(storyAudioFor(id)).indexOf('drama') >= 0;
+  if(filt === 'male') return audioModesOf(storyAudioFor(id)).indexOf('male') >= 0;
+  return classicCatOf(id) === filt;
+}
 function classicCountByCat(cat){
   var n = 0;
-  CLASSIC_KEYS.forEach(function(id){ if(!CLASSICS[id]) return; if(cat === 'all' || classicCatOf(id) === cat) n++; });
+  CLASSIC_KEYS.forEach(function(id){ if(classicMatchFilter(id, cat)) n++; });
   return n;
 }
 function renderClassicFilters(){
@@ -15688,13 +15889,14 @@ function renderClassicFilters(){
 function renderClassicShelf(){
   var host = $('classicGrid'); if(!host) return;
   var filt = state.classicFilter || 'all';
-  var keys = CLASSIC_KEYS.filter(function(id){ return CLASSICS[id] && (filt === 'all' || classicCatOf(id) === filt); });
+  var keys = CLASSIC_KEYS.filter(function(id){ return classicMatchFilter(id, filt); });
   var h = '';
   keys.forEach(function(id){
     var c = CLASSICS[id];
-    var hasStoryAudio = !!storyAudioFor(id);
-    h += '<button type="button" class="cls-card" data-classic="' + id + '" aria-label="' + esc(c.title) + ' 32쪽 그림책' + (hasStoryAudio ? ' · 구연동화 듣기' : '') + ' 열기">' +
-      '<span class="cls-art" aria-hidden="true">' + classicCoverSVG(id) + (hasStoryAudio ? '<span class="cls-listen">🔊 듣기</span>' : '') + '</span>' +
+    var saCfg = storyAudioFor(id);
+    var hasStoryAudio = !!saCfg;
+    h += '<button type="button" class="cls-card" data-classic="' + id + '" aria-label="' + esc(c.title) + ' 32쪽 그림책' + (hasStoryAudio ? ' · 구연동화 ' + audioModesText(saCfg) : '') + ' 열기">' +
+      '<span class="cls-art" aria-hidden="true">' + classicCoverSVG(id) + (hasStoryAudio ? '<span class="cls-listen-row">' + audioBadgeHTML(saCfg) + '</span>' : '') + '</span>' +
       '<span class="cls-info"><span class="cls-title">' + esc(c.title) + '</span><span class="cls-sub">' + esc(c.sub) + '</span></span>' +
       (c.cat === 'korean' ? '<span class="cls-kind">한국 전래</span>' : (c.cat === 'fable' ? '<span class="cls-kind cls-kind-fable">이솝·우화</span>' : '')) +
       '<span class="cls-badge">32쪽</span></button>';
@@ -15741,7 +15943,7 @@ function classicMedalSVG(id){
 }
 
 /* ══════════════════════════════════════════════════════════
-   구연동화 듣기 — 오디오가 있는 8권 전용 오디오 바
+   구연동화 듣기 — 오디오가 있는 18권(여자 8 · 남자 5 · 드라마 5) 전용 오디오 바 · 🔀 1시간 연속 셔플 라디오
    · 『해님 달님』 audio-sunnymoon.mp3 (모노 24kHz · 40kbps · 10분 46초)
    · 신규 7권(신데렐라·백설 공주·빨간 망토·아기 돼지 삼 형제·미운 아기 오리·콩쥐팥쥐·흥부와 놀부)
      각 모노 24kHz · 32kbps CBR (10~14분)
@@ -15750,7 +15952,7 @@ function classicMedalSVG(id){
    ══════════════════════════════════════════════════════════ */
 var STORY_AUDIOS = {
   classic_sunnymoon: {
-    id:'classic_sunnymoon', title:'해님 달님', src:'audio-sunnymoon.mp3', total:646.49,
+    id:'classic_sunnymoon', title:'해님 달님', src:'audio-sunnymoon.mp3', total:646.49, voice:'female',
     segs: {
       4: [1.66, 21.05], 5: [21.05, 41.08], 6: [41.08, 61.94], 7: [61.94, 83.69],
       8: [83.69, 105.97], 9: [105.97, 128.92], 10: [128.92, 150.66], 11: [150.66, 174.47],
@@ -15762,7 +15964,7 @@ var STORY_AUDIOS = {
     }
   },
   classic_cinderella: {
-    id:'classic_cinderella', title:'신데렐라', src:'audio-cinderella.mp3', total:676.70,
+    id:'classic_cinderella', title:'신데렐라', src:'audio-cinderella.mp3', total:676.70, voice:'female',
     segs: {
       4: [0.00, 20.64], 5: [20.64, 41.33], 6: [41.33, 62.31], 7: [62.31, 83.94],
       8: [83.94, 107.70], 9: [107.70, 126.35], 10: [126.35, 151.48], 11: [151.48, 174.97],
@@ -15774,7 +15976,7 @@ var STORY_AUDIOS = {
     }
   },
   classic_snowwhite: {
-    id:'classic_snowwhite', title:'백설 공주', src:'audio-snowwhite.mp3', total:837.91,
+    id:'classic_snowwhite', title:'백설 공주', src:'audio-snowwhite.mp3', total:837.91, voice:'female',
     segs: {
       4: [0.00, 36.12], 5: [36.12, 65.21], 6: [65.21, 97.14], 7: [97.14, 129.10],
       8: [129.10, 160.48], 9: [160.48, 194.87], 10: [194.87, 225.96], 11: [225.96, 257.67],
@@ -15786,7 +15988,7 @@ var STORY_AUDIOS = {
     }
   },
   classic_redhood: {
-    id:'classic_redhood', title:'빨간 망토', src:'audio-redhood.mp3', total:717.24,
+    id:'classic_redhood', title:'빨간 망토', src:'audio-redhood.mp3', total:717.24, voice:'female',
     segs: {
       4: [0.00, 28.48], 5: [28.48, 56.40], 6: [56.40, 84.00], 7: [84.00, 108.81],
       8: [108.81, 130.00], 9: [130.00, 157.60], 10: [157.60, 183.22], 11: [183.22, 204.36],
@@ -15798,7 +16000,7 @@ var STORY_AUDIOS = {
     }
   },
   classic_threepigs: {
-    id:'classic_threepigs', title:'아기 돼지 삼 형제', src:'audio-threepigs.mp3', total:638.14,
+    id:'classic_threepigs', title:'아기 돼지 삼 형제', src:'audio-threepigs.mp3', total:638.14, voice:'female',
     segs: {
       4: [0.00, 23.43], 5: [23.43, 54.82], 6: [54.82, 81.56], 7: [81.56, 106.93],
       8: [106.93, 129.00], 9: [129.00, 152.61], 10: [152.61, 176.40], 11: [176.40, 208.65],
@@ -15810,7 +16012,7 @@ var STORY_AUDIOS = {
     }
   },
   classic_duckling: {
-    id:'classic_duckling', title:'미운 아기 오리', src:'audio-duckling.mp3', total:780.05,
+    id:'classic_duckling', title:'미운 아기 오리', src:'audio-duckling.mp3', total:780.05, voice:'female',
     segs: {
       4: [0.00, 26.79], 5: [26.79, 53.93], 6: [53.93, 86.86], 7: [86.86, 111.91],
       8: [111.91, 136.39], 9: [136.39, 170.44], 10: [170.44, 196.05], 11: [196.05, 223.80],
@@ -15822,7 +16024,7 @@ var STORY_AUDIOS = {
     }
   },
   classic_kongjwi: {
-    id:'classic_kongjwi', title:'콩쥐팥쥐', src:'audio-kongjwi.mp3', total:829.90,
+    id:'classic_kongjwi', title:'콩쥐팥쥐', src:'audio-kongjwi.mp3', total:829.90, voice:'female',
     segs: {
       4: [0.00, 30.61], 5: [30.61, 57.92], 6: [57.92, 92.45], 7: [92.45, 115.72],
       8: [115.72, 147.83], 9: [147.83, 179.96], 10: [179.96, 208.25], 11: [208.25, 236.01],
@@ -15834,7 +16036,7 @@ var STORY_AUDIOS = {
     }
   },
   classic_heungbu: {
-    id:'classic_heungbu', title:'흥부와 놀부', src:'audio-heungbu.mp3', total:648.41,
+    id:'classic_heungbu', title:'흥부와 놀부', src:'audio-heungbu.mp3', total:648.41, voice:'female',
     segs: {
       4: [0.00, 31.60], 5: [31.60, 53.40], 6: [53.40, 76.27], 7: [76.27, 103.69],
       8: [103.69, 130.91], 9: [130.91, 153.73], 10: [153.73, 181.20], 11: [181.20, 204.19],
@@ -15844,11 +16046,154 @@ var STORY_AUDIOS = {
       24: [484.21, 515.89], 25: [515.89, 539.49], 26: [539.49, 559.09], 27: [559.09, 581.13],
       28: [581.13, 607.39], 29: [607.39, 626.63], 30: [626.63, 648.41]
     }
+  },
+  classic_hansel: {
+    id:'classic_hansel', title:'헨젤과 그레텔', src:'audio-hansel.mp3', total:755.15, voice:'drama',
+    segs: {
+      4: [0.00, 29.05], 5: [29.05, 55.70], 6: [55.70, 75.58], 7: [75.58, 98.68],
+      8: [98.68, 122.56], 9: [122.56, 154.59], 10: [154.59, 174.68], 11: [174.68, 201.67],
+      12: [201.67, 227.91], 13: [227.91, 258.80], 14: [258.80, 281.98], 15: [281.98, 306.18],
+      16: [306.18, 331.43], 17: [331.43, 365.22], 18: [365.22, 396.52], 19: [396.52, 428.92],
+      20: [428.92, 450.49], 21: [450.49, 478.57], 22: [478.57, 514.57], 23: [514.57, 547.94],
+      24: [547.94, 580.59], 25: [580.59, 610.24], 26: [610.24, 638.75], 27: [638.75, 671.51],
+      28: [671.51, 703.85], 29: [703.85, 730.57], 30: [730.57, 755.15]
+    }
+  },
+  classic_bremen: {
+    id:'classic_bremen', title:'브레멘 음악대', src:'audio-bremen.mp3', total:742.19, voice:'drama',
+    segs: {
+      4: [0.00, 26.37], 5: [26.37, 47.14], 6: [47.14, 76.97], 7: [76.97, 107.49],
+      8: [107.49, 140.18], 9: [140.18, 164.79], 10: [164.79, 189.11], 11: [189.11, 218.84],
+      12: [218.84, 241.97], 13: [241.97, 266.12], 14: [266.12, 294.01], 15: [294.01, 324.35],
+      16: [324.35, 349.56], 17: [349.56, 378.33], 18: [378.33, 407.48], 19: [407.48, 437.87],
+      20: [437.87, 463.57], 21: [463.57, 490.69], 22: [490.69, 521.04], 23: [521.04, 548.05],
+      24: [548.05, 583.33], 25: [583.33, 613.64], 26: [613.64, 642.90], 27: [642.90, 671.56],
+      28: [671.56, 696.59], 29: [696.59, 717.41], 30: [717.41, 742.19]
+    }
+  },
+  classic_puss: {
+    id:'classic_puss', title:'장화 신은 고양이', src:'audio-puss.mp3', total:650.62, voice:'drama',
+    segs: {
+      4: [0.00, 21.99], 5: [21.99, 44.33], 6: [44.33, 68.09], 7: [68.09, 87.99],
+      8: [87.99, 113.17], 9: [113.17, 137.27], 10: [137.27, 162.72], 11: [162.72, 182.74],
+      12: [182.74, 205.44], 13: [205.44, 228.59], 14: [228.59, 252.43], 15: [252.43, 275.03],
+      16: [275.03, 300.98], 17: [300.98, 331.26], 18: [331.26, 356.93], 19: [356.93, 385.14],
+      20: [385.14, 410.75], 21: [410.75, 439.93], 22: [439.93, 468.41], 23: [468.41, 492.94],
+      24: [492.94, 518.76], 25: [518.76, 540.83], 26: [540.83, 563.50], 27: [563.50, 582.48],
+      28: [582.48, 603.61], 29: [603.61, 623.19], 30: [623.19, 650.62]
+    }
+  },
+  classic_lump: {
+    id:'classic_lump', title:'혹부리 영감', src:'audio-lump.mp3', total:557.04, voice:'drama',
+    segs: {
+      4: [0.00, 27.30], 5: [27.30, 48.94], 6: [48.94, 65.17], 7: [65.17, 87.30],
+      8: [87.30, 112.99], 9: [112.99, 138.78], 10: [138.78, 158.10], 11: [158.10, 180.33],
+      12: [180.33, 199.77], 13: [199.77, 223.33], 14: [223.33, 242.50], 15: [242.50, 261.72],
+      16: [261.72, 279.31], 17: [279.31, 299.88], 18: [299.88, 316.94], 19: [316.94, 336.05],
+      20: [336.05, 357.04], 21: [357.04, 378.97], 22: [378.97, 397.75], 23: [397.75, 415.73],
+      24: [415.73, 440.40], 25: [440.40, 459.53], 26: [459.53, 480.25], 27: [480.25, 500.95],
+      28: [500.95, 515.91], 29: [515.91, 534.93], 30: [534.93, 557.04]
+    }
+  },
+  classic_woodcutter: {
+    id:'classic_woodcutter', title:'선녀와 나무꾼', src:'audio-woodcutter.mp3', total:579.31, voice:'drama',
+    segs: {
+      4: [0.00, 23.49], 5: [23.49, 46.35], 6: [46.35, 68.54], 7: [68.54, 91.75],
+      8: [91.75, 114.97], 9: [114.97, 135.95], 10: [135.95, 157.16], 11: [157.16, 174.93],
+      12: [174.93, 196.07], 13: [196.07, 218.75], 14: [218.75, 238.81], 15: [238.81, 256.18],
+      16: [256.18, 278.03], 17: [278.03, 300.58], 18: [300.58, 324.80], 19: [324.80, 348.70],
+      20: [348.70, 371.38], 21: [371.38, 393.35], 22: [393.35, 417.64], 23: [417.64, 439.24],
+      24: [439.24, 457.92], 25: [457.92, 477.67], 26: [477.67, 498.81], 27: [498.81, 519.86],
+      28: [519.86, 538.24], 29: [538.24, 558.48], 30: [558.48, 579.31]
+    }
+  },
+  classic_goldaxe: {
+    id:'classic_goldaxe', title:'금도끼 은도끼', src:'audio-goldaxe.mp3', total:580.18, voice:'male',
+    segs: {
+      4: [0.00, 21.22], 5: [21.22, 45.27], 6: [45.27, 68.27], 7: [68.27, 89.33],
+      8: [89.33, 115.84], 9: [115.84, 138.31], 10: [138.31, 159.82], 11: [159.82, 177.29],
+      12: [177.29, 204.01], 13: [204.01, 225.59], 14: [225.59, 242.45], 15: [242.45, 268.47],
+      16: [268.47, 288.52], 17: [288.52, 306.17], 18: [306.17, 330.87], 19: [330.87, 354.05],
+      20: [354.05, 377.29], 21: [377.29, 400.51], 22: [400.51, 422.81], 23: [422.81, 441.85],
+      24: [441.85, 463.65], 25: [463.65, 482.91], 26: [482.91, 498.53], 27: [498.53, 518.67],
+      28: [518.67, 536.87], 29: [536.87, 559.50], 30: [559.50, 580.18]
+    }
+  },
+  classic_tortoisehare: {
+    id:'classic_tortoisehare', title:'토끼와 거북이', src:'audio-tortoisehare.mp3', total:553.60, voice:'male',
+    segs: {
+      4: [0.00, 28.25], 5: [28.25, 53.67], 6: [53.67, 74.93], 7: [74.93, 92.45],
+      8: [92.45, 114.95], 9: [114.95, 132.07], 10: [132.07, 151.99], 11: [151.99, 170.55],
+      12: [170.55, 189.00], 13: [189.00, 207.71], 14: [207.71, 227.80], 15: [227.80, 247.62],
+      16: [247.62, 266.51], 17: [266.51, 285.28], 18: [285.28, 305.13], 19: [305.13, 326.16],
+      20: [326.16, 347.59], 21: [347.59, 373.27], 22: [373.27, 393.99], 23: [393.99, 412.40],
+      24: [412.40, 435.42], 25: [435.42, 455.32], 26: [455.32, 476.73], 27: [476.73, 497.39],
+      28: [497.39, 515.67], 29: [515.67, 534.99], 30: [534.99, 553.60]
+    }
+  },
+  classic_antgrasshopper: {
+    id:'classic_antgrasshopper', title:'개미와 베짱이', src:'audio-antgrasshopper.mp3', total:611.20, voice:'male',
+    segs: {
+      4: [0.00, 20.37], 5: [20.37, 47.36], 6: [47.36, 71.27], 7: [71.27, 93.25],
+      8: [93.25, 113.76], 9: [113.76, 140.94], 10: [140.94, 162.63], 11: [162.63, 182.27],
+      12: [182.27, 203.02], 13: [203.02, 224.23], 14: [224.23, 247.74], 15: [247.74, 267.39],
+      16: [267.39, 290.90], 17: [290.90, 311.42], 18: [311.42, 334.96], 19: [334.96, 358.31],
+      20: [358.31, 382.56], 21: [382.56, 410.20], 22: [410.20, 438.80], 23: [438.80, 460.94],
+      24: [460.94, 486.32], 25: [486.32, 506.41], 26: [506.41, 528.74], 27: [528.74, 550.39],
+      28: [550.39, 570.09], 29: [570.09, 592.62], 30: [592.62, 611.20]
+    }
+  },
+  classic_shepherdboy: {
+    id:'classic_shepherdboy', title:'양치기 소년', src:'audio-shepherdboy.mp3', total:560.94, voice:'male',
+    segs: {
+      4: [0.00, 21.38], 5: [21.38, 40.67], 6: [40.67, 63.44], 7: [63.44, 83.58],
+      8: [83.58, 108.23], 9: [108.23, 125.41], 10: [125.41, 145.11], 11: [145.11, 168.38],
+      12: [168.38, 185.60], 13: [185.60, 201.59], 14: [201.59, 225.18], 15: [225.18, 243.20],
+      16: [243.20, 260.35], 17: [260.35, 280.47], 18: [280.47, 300.25], 19: [300.25, 322.81],
+      20: [322.81, 339.56], 21: [339.56, 359.24], 22: [359.24, 379.19], 23: [379.19, 398.33],
+      24: [398.33, 421.34], 25: [421.34, 443.41], 26: [443.41, 470.61], 27: [470.61, 492.61],
+      28: [492.61, 518.93], 29: [518.93, 541.55], 30: [541.55, 560.94]
+    }
+  },
+  classic_aladdin: {
+    id:'classic_aladdin', title:'알라딘과 요술 램프', src:'audio-aladdin.mp3', total:638.15, voice:'male',
+    segs: {
+      4: [0.00, 25.82], 5: [25.82, 48.95], 6: [48.95, 77.78], 7: [77.78, 99.92],
+      8: [99.92, 123.61], 9: [123.61, 148.92], 10: [148.92, 171.84], 11: [171.84, 196.77],
+      12: [196.77, 221.66], 13: [221.66, 244.39], 14: [244.39, 264.12], 15: [264.12, 288.79],
+      16: [288.79, 314.56], 17: [314.56, 340.58], 18: [340.58, 364.02], 19: [364.02, 383.95],
+      20: [383.95, 404.32], 21: [404.32, 423.37], 22: [423.37, 446.90], 23: [446.90, 468.50],
+      24: [468.50, 491.64], 25: [491.64, 516.59], 26: [516.59, 541.49], 27: [541.49, 563.57],
+      28: [563.57, 588.65], 29: [588.65, 610.92], 30: [610.92, 638.15]
+    }
   }
 };
 
-/* 구연동화가 있는 책인지 — 홈 카드 배지·뷰어 오디오 바 (8권) */
+/* 구연동화가 있는 책인지 — 홈 카드 배지·뷰어 오디오 바 (18권: 여자 8 · 남자 5 · 드라마 5) */
 function storyAudioFor(id){ return (id && STORY_AUDIOS[id]) || null; }
+/* 성우 유형 — female(여자 단독) · male(남자 단독) · drama(남녀 2인 드라마화) */
+var AUDIO_MODE_META = {
+  female: { ico:'🔊', label:'여자' },
+  male:   { ico:'🔊', label:'남자' },
+  drama:  { ico:'🎭', label:'드라마' }
+};
+function audioModesOf(cfg){
+  if(!cfg) return [];
+  if(cfg.voices && cfg.voices.length) return cfg.voices;
+  if(cfg.voice) return [cfg.voice];
+  return ['female'];
+}
+function audioModesText(cfg){
+  return audioModesOf(cfg).map(function(m){ var x = AUDIO_MODE_META[m] || AUDIO_MODE_META.female; return x.label; }).join('·');
+}
+function audioBadgeHTML(cfg, extraClass){
+  var ms = audioModesOf(cfg), h = '';
+  for(var i = 0; i < ms.length; i++){
+    var m = ms[i], x = AUDIO_MODE_META[m] || AUDIO_MODE_META.female;
+    h += '<span class="audio-badge audio-badge-' + m + (extraClass ? ' ' + extraClass : '') + '" data-mode="' + m + '">' + x.ico + ' ' + x.label + '</span>';
+  }
+  return h;
+}
 /* 예전 이름(해님 달님 단일 설정) — 호환용 */
 var STORY_AUDIO = STORY_AUDIOS.classic_sunnymoon;
 
@@ -16048,6 +16393,11 @@ var StoryAudio = (function(){
 
   /* 쪽을 그릴 때마다 호출 — 오디오 바 표시·숨김과 쪽-소리 맞춤 */
   function syncFromPage(){
+    /* 🔀 연속 듣기(라디오)가 켜져 있으면 책 전용 오디오 바는 숨긴다 — 라디오 바·시트가 대신한다 */
+    if(typeof Radio !== 'undefined' && Radio && Radio.isActive && Radio.isActive()){
+      if(barEl) barEl.setAttribute('hidden', '');
+      return;
+    }
     var c = curCfg();
     if(!c){
       if(barEl) barEl.setAttribute('hidden', '');
@@ -16100,6 +16450,396 @@ var StoryAudio = (function(){
     fmt: fmt,
     isStarted: function(){ return started; },
     activeId: function(){ return activeId; }
+  };
+})();
+
+/* ══════════════════════════════════════════════════════════
+   🔀 1시간 연속 셔플 재생 — 수면 라디오 (오디오가 있는 18권)
+   · Fisher-Yates 셔플 큐 — 끝까지 돌면 다시 섞어 처음부터
+   · 트랙이 끝나면(ended) 다음 이야기로 자동 전환, 책 읽기 화면이면 책 쪽도 따라 넘어간다
+   · 연속재생 타이머 30 / 60(기본) / 90 / 끄기 — 남은 7초 동안 서서히 줄이다(fade-out) 자동 정지
+   ══════════════════════════════════════════════════════════ */
+var Radio = (function(){
+  var active = false;      // 라디오 세션이 살아 있는지(미니 바 표시)
+  var queue = [];          // 셔플된 책 id 배열
+  var pos = -1;            // 현재 트랙 위치
+  var timerMin = 60;       // 고른 타이머(분) — 0이면 끄기
+  var endsAt = 0;          // 종료 시각(ms) — 0이면 무제한
+  var fading = false;
+  var ticker = null;
+  var preloadTimer = null;
+  var wired = false;
+  var sheetOpen = false;
+  var dragging = false;
+
+  function audioEl(){ return $('radioAudio'); }
+  function preEl(){ return $('radioPreload'); }
+  function setText(id, txt){ var el = $(id); if(el && el.textContent !== txt) el.textContent = txt; }
+  function fmt(sec){
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function audioIds(){
+    return CLASSIC_KEYS.filter(function(id){ return !!CLASSICS[id] && !!storyAudioFor(id); });
+  }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function curId(){ return (pos >= 0 && queue[pos]) ? queue[pos] : ''; }
+  function curCfg(){ var id = curId(); return id ? storyAudioFor(id) : null; }
+
+  function setIcon(prefix, playing){
+    var ip = $(prefix + 'IcoPlay'), iz = $(prefix + 'IcoPause');
+    if(ip && iz){
+      if(playing){ ip.setAttribute('hidden', ''); iz.removeAttribute('hidden'); }
+      else { ip.removeAttribute('hidden'); iz.setAttribute('hidden', ''); }
+    }
+    var btn = $(prefix === 'rb' ? 'rbPlay' : 'rsPlay');
+    if(btn) btn.setAttribute('aria-label', playing ? '일시정지' : '이어 듣기');
+  }
+
+  function paintTimer(){
+    var rem = endsAt ? Math.max(0, endsAt - Date.now()) : 0;
+    setText('rbRemain', endsAt ? '⏱ ' + fmt(Math.ceil(rem / 1000)) : '⏱ 끄기');
+    setText('rsRemain', endsAt ? '남은 시간 ' + fmt(Math.ceil(rem / 1000)) : '타이머 꺼짐');
+    setText('rsRemain2', endsAt ? timerMin + '분 진행 중' : '타이머 꺼짐');
+    var chips = document.querySelectorAll('#rsTimerChips [data-rtimer]');
+    for(var i = 0; i < chips.length; i++){
+      var m = parseInt(chips[i].getAttribute('data-rtimer'), 10);
+      var on = endsAt ? (m === timerMin) : (m === 0);
+      chips[i].classList.toggle('on', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function paintQueue(){
+    var host = $('rsQueue'); if(!host) return;
+    var n = queue.length;
+    if(n < 2){ host.innerHTML = ''; return; }
+    var next = [];
+    for(var k = 1; k <= 3 && k < n; k++){
+      var c = storyAudioFor(queue[(pos + k) % n]);
+      if(c) next.push(c.title);
+    }
+    host.innerHTML = '<b>다음 차례</b>' + esc(next.join(' · ')) + (n > 4 ? ' …' : '');
+  }
+
+  function paint(){
+    var bar = $('radioBar'), el = audioEl(), cfg = curCfg();
+    if(bar){ if(active) bar.removeAttribute('hidden'); else bar.setAttribute('hidden', ''); }
+    try{ if(document.body && document.body.classList) document.body.classList.toggle('has-radio', !!active); }catch(e){}
+    if(!active || !cfg || !el) return;
+    var dur = Number(cfg.total) || 0;
+    if(!dur && isFinite(el.duration)) dur = el.duration;
+    var t = Math.max(0, Math.min(dur, Number(el.currentTime) || 0));
+    var pct = dur ? (t / dur) * 100 : 0;
+    var playing = !el.paused && !el.ended;
+    var n = queue.length;
+    setText('rbNo', (pos + 1) + ' / ' + n);
+    setText('rbTitle', cfg.title);
+    setText('rsNo', (pos + 1) + ' / ' + n);
+    setText('rsName', cfg.title);
+    setText('rsCur', fmt(t)); setText('rsDur', fmt(dur));
+    var rbb = $('rbBadge'), rsb = $('rsBadge');
+    if(rbb && rbb.getAttribute('data-for') !== cfg.id){ rbb.innerHTML = audioBadgeHTML(cfg); rbb.setAttribute('data-for', cfg.id); rbb.setAttribute('data-mode', audioModesOf(cfg).join(' ')); }
+    if(rsb && rsb.getAttribute('data-for') !== cfg.id){ rsb.innerHTML = audioBadgeHTML(cfg); rsb.setAttribute('data-for', cfg.id); rsb.setAttribute('data-mode', audioModesOf(cfg).join(' ')); }
+    var fill = $('rbFill'); if(fill) fill.style.width = pct.toFixed(1) + '%';
+    var seek = $('rsSeek');
+    if(seek){
+      seek.max = String(Math.round(dur));
+      if(!dragging) seek.value = String(Math.round(t));
+      if(seek.style && seek.style.setProperty) seek.style.setProperty('--rs-p', pct.toFixed(1) + '%');
+    }
+    setIcon('rb', playing); setIcon('rs', playing);
+    paintTimer(); paintQueue();
+  }
+
+  function schedulePreload(){
+    if(preloadTimer) clearTimeout(preloadTimer);
+    preloadTimer = setTimeout(function(){
+      if(!active) return;
+      var pre = preEl(); if(!pre) return;
+      var n = queue.length; if(n < 2) return;
+      var nx = storyAudioFor(queue[(pos + 1) % n]);
+      if(nx && pre.getAttribute('src') !== nx.src){ try{ pre.setAttribute('src', nx.src); }catch(e){} }
+    }, 2500);
+  }
+
+  /* 책 읽기 화면이면 지금 트랙의 책을 펼치고 소리에 맞는 쪽으로 넘긴다 */
+  function followBook(cfg){
+    if(state.screen !== 'book' || !state.reader || !state.reader.book || !state.reader.book.classic) return;
+    if(state.reader.book.id !== cfg.id) openClassic(cfg.id);
+    var r = state.reader;
+    if(!r || r.book.id !== cfg.id) return;
+    var el = audioEl();
+    var t = el ? (Number(el.currentTime) || 0) : 0;
+    var no = StoryAudio.pageNoAt(t, cfg) || 4;
+    var curNo = (r.pages && r.pages[r.idx]) ? r.pages[r.idx].no : 0;
+    if(curNo !== no) renderPage(no - 1, no > curNo ? 'next' : 'prev');
+  }
+
+  function loadTrack(i, autoplay){
+    var n = queue.length; if(!n) return;
+    pos = ((i % n) + n) % n;
+    var cfg = curCfg(); if(!cfg) return;
+    var el = audioEl(); if(!el) return;
+    fading = false;
+    try{ el.pause(); }catch(e){}
+    try{ el.volume = 1; }catch(e){}
+    try{ el.setAttribute('src', cfg.src); }catch(e){}
+    try{ el.currentTime = 0; }catch(e){}
+    if(autoplay){
+      var p = null;
+      try{ p = el.play(); }catch(e){}
+      if(p && p.catch) p.catch(function(){ paint(); });
+    }
+    paint();
+    schedulePreload();
+    followBook(cfg);
+  }
+
+  function onTime(){
+    if(!active) return;
+    var el = audioEl(); if(!el) return;
+    var cfg = curCfg(); if(!cfg) return;
+    if(state.screen === 'book' && state.reader && state.reader.book && state.reader.book.classic && state.reader.book.id === cfg.id){
+      var t = Number(el.currentTime) || 0;
+      var no = StoryAudio.pageNoAt(t, cfg);
+      var r = state.reader;
+      var curNo = (r.pages && r.pages[r.idx]) ? r.pages[r.idx].no : 0;
+      if(no && no !== curNo) renderPage(no - 1, no > curNo ? 'next' : 'prev');
+    }
+    paint();
+  }
+
+  function setTimer(min){
+    timerMin = min;
+    if(min > 0){
+      endsAt = Date.now() + min * 60000;
+      fading = false;
+      var el = audioEl(); if(el){ try{ el.volume = 1; }catch(e){} }
+      toast('⏱ ' + min + '분 뒤에 스르르 멈출게요');
+    } else {
+      endsAt = 0; fading = false;
+      var e2 = audioEl(); if(e2){ try{ e2.volume = 1; }catch(e){} }
+      toast('⏱ 연속재생 타이머를 껐어요');
+    }
+    paint();
+  }
+
+  function finishTimer(){
+    var el = audioEl();
+    if(el){ try{ el.pause(); }catch(e){} try{ el.volume = 1; }catch(e){} }
+    endsAt = 0; fading = false; timerMin = 0;
+    paint();
+    toast('🌙 연속 듣기 시간이 끝나 스르르 멈췄어요');
+  }
+
+  function onTick(){
+    if(!active){ stopTicker(); return; }
+    var el = audioEl();
+    if(endsAt){
+      var rem = endsAt - Date.now();
+      if(rem <= 0){ finishTimer(); return; }
+      if(rem <= 7000){
+        if(!fading) fading = true;
+        if(el && !el.paused){ try{ el.volume = Math.max(0, Math.min(1, rem / 7000)); }catch(e){} }
+      }
+    }
+    paint();
+  }
+  function startTicker(){ if(!ticker) ticker = setInterval(onTick, 250); }
+  function stopTicker(){ if(ticker){ clearInterval(ticker); ticker = null; } }
+
+  function togglePlay(){
+    var el = audioEl(); if(!el) return;
+    if(el.paused || el.ended){
+      if(el.ended){ loadTrack(pos, true); return; }
+      var p = null;
+      try{ p = el.play(); }catch(e){}
+      if(p && p.catch) p.catch(function(){ paint(); });
+    } else {
+      try{ el.pause(); }catch(e){}
+    }
+    paint();
+  }
+
+  function seekTo(t){
+    var el = audioEl(), cfg = curCfg(); if(!el || !cfg) return;
+    var dur = Number(cfg.total) || Number(el.duration) || 0;
+    t = Math.max(0, Math.min(dur, Number(t) || 0));
+    try{ el.currentTime = t; }catch(e){}
+    if(state.screen === 'book' && state.reader && state.reader.book && state.reader.book.id === cfg.id){
+      var no = StoryAudio.pageNoAt(t, cfg); var r = state.reader;
+      var curNo = (r.pages && r.pages[r.idx]) ? r.pages[r.idx].no : 0;
+      if(no && no !== curNo) renderPage(no - 1, no > curNo ? 'next' : 'prev');
+    }
+    paint();
+  }
+  function skip(sec){ var el = audioEl(); if(!el) return; seekTo((Number(el.currentTime) || 0) + sec); }
+
+  function next(auto){
+    if(!queue.length) return;
+    if(pos + 1 >= queue.length){
+      queue = shuffle(audioIds());
+      loadTrack(0, true);
+      if(!auto) toast('🔀 다시 섞어 처음부터 이어져요');
+      return;
+    }
+    loadTrack(pos + 1, true);
+  }
+  function prev(){
+    if(!queue.length) return;
+    if(pos <= 0) loadTrack(0, true);
+    else loadTrack(pos - 1, true);
+  }
+  function reshuffle(){
+    var cur = curId();
+    var ids = audioIds();
+    if(ids.length < 2) return;
+    var q = shuffle(ids);
+    if(q[0] === cur){ var tmp = q[0]; q[0] = q[1]; q[1] = tmp; }
+    queue = q; pos = 0;
+    loadTrack(0, true);
+    toast('🔀 ' + q.length + '권을 다시 섞었어요');
+  }
+
+  function openSheet(){
+    if(!active) return;
+    sheetOpen = true;
+    var s = $('radioSheet');
+    if(s){ s.classList.add('show'); s.setAttribute('aria-hidden', 'false'); }
+    paint();
+  }
+  function closeSheet(){
+    sheetOpen = false;
+    var s = $('radioSheet'); if(!s) return;
+    s.classList.remove('show'); s.setAttribute('aria-hidden', 'true');
+  }
+
+  function startShuffle(){
+    if(active){ openSheet(); return; }
+    queue = shuffle(audioIds());
+    if(!queue.length) return;
+    active = true; pos = -1;
+    setTimer(60);
+    startTicker();
+    loadTrack(0, true);
+    openSheet();
+    paint();
+  }
+
+  function stop(){
+    var el = audioEl();
+    if(el){ try{ el.pause(); }catch(e){} try{ el.currentTime = 0; }catch(e){} try{ el.volume = 1; }catch(e){} }
+    active = false; endsAt = 0; fading = false; timerMin = 60;
+    stopTicker(); closeSheet();
+    var pre = preEl(); if(pre){ try{ pre.removeAttribute('src'); }catch(e){} }
+    paint();
+    if(typeof StoryAudio !== 'undefined' && StoryAudio && StoryAudio.syncFromPage){ try{ StoryAudio.syncFromPage(); }catch(e){} }
+    toast('연속 듣기를 멈췄어요');
+  }
+
+  function openCurrentBook(){
+    var cfg = curCfg(); if(!cfg) return;
+    closeSheet();
+    if(state.screen !== 'book' || !state.reader || !state.reader.book || state.reader.book.id !== cfg.id) openClassic(cfg.id);
+    followBook(cfg);
+  }
+
+  /* 화면을 옮길 때 — 책 화면에서는 독서 조작대 안으로, 다른 화면에서는 화면 아래 고정 바로 */
+  function onScreen(name){
+    var bar = $('radioBar'); if(!bar) return;
+    var dock = document.querySelector ? document.querySelector('#reader .reader-dock') : null;
+    var host = $('radioDock');
+    if(name === 'book' && dock){
+      if(bar.parentNode !== dock) dock.insertBefore(bar, dock.firstChild);
+    } else if(host && bar.parentNode !== host){
+      host.appendChild(bar);
+    }
+  }
+
+  function info(){
+    var el = audioEl(), cfg = curCfg();
+    return {
+      active: active, pos: pos, total: queue.length, queue: queue.slice(), curId: curId(),
+      title: cfg ? cfg.title : '', modes: cfg ? audioModesOf(cfg) : [],
+      playing: !!(el && !el.paused && !el.ended), t: el ? (Number(el.currentTime) || 0) : 0,
+      dur: el ? (Number(el.duration) || 0) : 0, src: el ? (el.getAttribute('src') || '') : '',
+      timerMin: timerMin, endsAt: endsAt, fading: fading, sheetOpen: sheetOpen,
+      remainingMs: endsAt ? Math.max(0, endsAt - Date.now()) : 0,
+      volume: el ? el.volume : 1
+    };
+  }
+
+  function on(id, fn){ var e = $(id); if(e) e.addEventListener('click', fn); }
+
+  function wire(){
+    if(wired) return; wired = true;
+    var b = $('btnShuffleHour');
+    if(b) b.addEventListener('click', function(){ Sound.tap(); startShuffle(); });
+    on('rbPlay', function(){ Sound.tap(); togglePlay(); });
+    on('rbOpen', function(){ Sound.tap(); openSheet(); });
+    on('rbNext', function(){ Sound.tap(); next(false); });
+    on('rbClose', function(){ Sound.tap(); stop(); });
+    on('rsClose', function(){ Sound.tap(); closeSheet(); });
+    on('rsPrev', function(){ Sound.tap(); prev(); });
+    on('rsBack10', function(){ Sound.tap(); skip(-10); });
+    on('rsFwd10', function(){ Sound.tap(); skip(10); });
+    on('rsPlay', function(){ Sound.tap(); togglePlay(); });
+    on('rsNext', function(){ Sound.tap(); next(false); });
+    on('rsShuffle', function(){ Sound.tap(); reshuffle(); });
+    on('rsOpenBook', function(){ Sound.tap(); openCurrentBook(); });
+    var tc = $('rsTimerChips');
+    if(tc) tc.addEventListener('click', function(ev){
+      var t = ev.target && ev.target.closest ? ev.target.closest('[data-rtimer]') : null;
+      if(!t) return;
+      Sound.tap();
+      setTimer(parseInt(t.getAttribute('data-rtimer'), 10) || 0);
+    });
+    var seek = $('rsSeek');
+    if(seek){
+      seek.addEventListener('input', function(){
+        dragging = true;
+        var v = Number(seek.value) || 0;
+        setText('rsCur', fmt(v));
+        var cfg = curCfg();
+        if(cfg && seek.style && seek.style.setProperty) seek.style.setProperty('--rs-p', ((v / (cfg.total || 1)) * 100).toFixed(1) + '%');
+      });
+      seek.addEventListener('change', function(){ dragging = false; seekTo(Number(seek.value) || 0); });
+      seek.addEventListener('pointerdown', function(){ dragging = true; });
+      seek.addEventListener('pointerup', function(){ dragging = false; });
+    }
+    var sheet = $('radioSheet');
+    if(sheet) sheet.addEventListener('click', function(ev){ if(ev.target === sheet) closeSheet(); });
+    var el = audioEl();
+    if(el){
+      el.addEventListener('timeupdate', onTime);
+      el.addEventListener('play', paint);
+      el.addEventListener('pause', paint);
+      el.addEventListener('loadedmetadata', paint);
+      el.addEventListener('durationchange', paint);
+      el.addEventListener('ended', function(){ next(true); });
+      el.addEventListener('error', function(){ if(active && curCfg()) setTimeout(function(){ if(active && curCfg()) next(true); }, 500); });
+    }
+    document.addEventListener('keydown', function(ev){
+      if(ev.key === 'Escape' && sheetOpen) closeSheet();
+    });
+  }
+
+  return {
+    init: wire, isActive: function(){ return active; }, isPlaying: function(){ var el = audioEl(); return !!(el && !el.paused && !el.ended); },
+    startShuffle: startShuffle, stop: stop, openSheet: openSheet, closeSheet: closeSheet,
+    togglePlay: togglePlay, next: next, prev: prev, skip: skip, seekTo: seekTo, reshuffle: reshuffle,
+    setTimer: setTimer, openCurrentBook: openCurrentBook, onScreen: onScreen, info: info,
+    _setEndsIn: function(ms){ endsAt = Date.now() + ms; fading = false; paint(); },
+    queueIds: function(){ return queue.slice(); }
   };
 })();
 
@@ -16846,6 +17586,9 @@ function init(){
   applyTheme(resolveTheme(), false);
   $('homeArt').innerHTML = homeHeroSVG();
   bind();
+  if(typeof Radio !== 'undefined' && Radio && Radio.init) Radio.init();
+  var rhc = $('radioHeroCount');
+  if(rhc) rhc.textContent = CLASSIC_KEYS.filter(function(id){ return !!storyAudioFor(id); }).length + '권';
   syncSoundBtn();
   updateCounts();
   go('home');
@@ -16870,6 +17613,7 @@ window.__ftm = {
   buildClassic: buildClassic, openClassic: openClassic, classicPageHTML: classicPageHTML,
   classicSceneSVG: classicSceneSVG, classicCoverSVG: classicCoverSVG, classicMedalSVG: classicMedalSVG,
   renderClassicShelf: renderClassicShelf, STORY_AUDIO: STORY_AUDIO, STORY_AUDIOS: STORY_AUDIOS, storyAudioFor: storyAudioFor, StoryAudio: StoryAudio,
+  Radio: Radio, audioModesOf: audioModesOf, audioModesText: audioModesText, audioBadgeHTML: audioBadgeHTML, classicMatchFilter: classicMatchFilter,
   constants: {
     COLORS:COLORS, COLOR_KEYS:COLOR_KEYS, BGS:BGS, BG_KEYS:BG_KEYS, FRIENDS:FRIENDS, FRIEND_KEYS:FRIEND_KEYS,
     ITEMS:ITEMS, ITEM_KEYS:ITEM_KEYS, THEMES:THEMES, THEME_KEYS:THEME_KEYS, MOODS:MOODS
