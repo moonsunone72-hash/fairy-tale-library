@@ -21,7 +21,7 @@
 |  | **남자 성우(5)** — 금도끼 은도끼 · 토끼와 거북이 · 개미와 베짱이 · 양치기 소년 · 알라딘과 요술 램프 |
 |  | **🎭 남녀 2인 드라마화(5)** — 헨젤과 그레텔 · 브레멘 음악대 · 장화 신은 고양이 · 혹부리 영감 · 선녀와 나무꾼 |
 | `manifest.json` | PWA 매니페스트 (이름 · 아이콘 · standalone) |
-| `sw.js` | 오프라인 캐시 서비스워커(v13) — 앱 셸은 캐시 우선, MP3는 요청 시 통째로 받아 캐시(Range 206). 파일을 바꿔 배포할 때 `CACHE` 버전을, MP3를 바꿨을 때는 `AUDIO_CACHE` 버전도 함께 올립니다 |
+| `sw.js` | 오프라인 캐시 서비스워커(v14) — 앱 셸은 캐시 우선, MP3는 요청 시 통째로 받아 캐시(Range 206). 파일을 바꿔 배포할 때 `CACHE` 버전을, MP3를 바꿨을 때는 `AUDIO_CACHE` 버전도 함께 올립니다 |
 | `favicon.svg`, `icons/` | 앱 아이콘 — 반짝이는 별과 펼친 그림책 문양 (192 · 512 · maskable · apple-touch · 32) |
 | `fonts/` | Jua · Gaegu · Hahmlet · Pretendard 서브셋(woff2) — SIL Open Font License 1.1, 라이선스 동봉 |
 | `og-image.png` | 공유 미리보기 이미지 (1200×630) |

@@ -3,7 +3,7 @@
    · 구연동화 오디오(MP3)는 첫 방문에 받지 않고 그 책을 열어 들을 때(또는 🔀 연속 듣기가 미리 예열할 때)
      한 권씩 받아 캐시한다. <audio>가 보내는 Range 요청에는 캐시된 파일에서 조각(206)을 잘라 응답한다.
    · 파일을 바꿔 배포할 때는 아래 CACHE 이름의 버전을 올린다. (MP3를 바꿔 배포할 때는 AUDIO_CACHE 버전도 함께 올려 옛 오디오 캐시를 비운다) */
-const CACHE = 'fairy-tale-library-v13';
+const CACHE = 'fairy-tale-library-v14';
 const AUDIO_CACHE = 'fairy-tale-library-v9-audio';
 const CORE = [
   './',
